@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CBS Na Nota API - a nota de janeiro esta regular?</title>
+<meta name="description" content="Valide CBS e IBS no documento por regime, documento e data, com fundamento e fonte. Demo local da API.">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<main class="ficha">
+  <p class="kicker">Ficha de conferencia fiscal - virada de 01/01/2027</p>
+  <h1>CBS e IBS estao na nota?</h1>
+  <p>Cerca de <strong>72 mil empresas</strong> tinham indicios de destaque ausente ou parcial ate 15/11/2026. Confira o documento antes da virada.</p>
+  <form id="formulario">
+    <label>Regime
+      <select id="regime"><option value="regular">Regular</option><option value="simples" selected>Simples</option><option value="simples-hibrido">Simples hibrido</option><option value="mei">MEI</option></select>
+    </label>
+    <label>Documento
+      <select id="documento"><option value="nfe-55">NF-e 55</option><option value="nfce-65">NFC-e 65</option><option value="nfse" selected>NFS-e</option></select>
+    </label>
+    <label>Data de emissao <input id="data" type="date" value="2027-01-10"></label>
+    <label class="opcao"><input id="cbs" type="checkbox"> Campo CBS presente com valor</label>
+    <label class="opcao"><input id="ibs" type="checkbox"> Campo IBS presente com valor</label>
+    <button type="submit">Validar documento</button>
+  </form>
+  <section id="resultado" aria-live="polite"></section>
+  <footer><p>Demo local, sem guardar XML. Nao substitui orientacao fiscal. Fontes e datas no README do repositorio.</p></footer>
+</main>
+<script src="./app.js"></script>
+</body>
+</html>

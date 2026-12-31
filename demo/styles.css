@@ -1,0 +1,15 @@
+:root { --papel: #f6f1e3; --tinta: #263238; --carimbo: #146c43; --alerta: #b3261e; }
+* { box-sizing: border-box; }
+body { margin: 0; background: repeating-linear-gradient(#f6f1e3, #f6f1e3 31px, #e3d9c2 32px); color: var(--tinta); font-family: Georgia, serif; }
+.ficha { max-width: 44rem; margin: 2rem auto; background: #fffdf6; border: 2px solid var(--tinta); padding: 2rem; box-shadow: .6rem .6rem 0 var(--carimbo); }
+.kicker { text-transform: uppercase; letter-spacing: .12em; font-weight: 700; color: var(--carimbo); }
+h1 { font-size: clamp(2rem, 6vw, 3.2rem); margin: .4rem 0; }
+form { display: grid; gap: 1rem; margin: 1.5rem 0; }
+label { display: grid; gap: .4rem; font-weight: 700; }
+select, input { font: inherit; padding: .8rem; border: 2px solid var(--tinta); background: var(--papel); min-height: 52px; }
+.opcao { display: flex; align-items: center; gap: .7rem; }
+.opcao input { width: 1.4rem; height: 1.4rem; min-height: 0; }
+button { font: inherit; font-weight: 800; background: var(--carimbo); color: #fff; border: 2px solid var(--tinta); border-radius: 999px; padding: 1rem; min-height: 56px; cursor: pointer; }
+.veredito { border: 3px dashed var(--carimbo); padding: 1rem; transform: rotate(-.6deg); }
+.veredito.irregular { border-color: var(--alerta); color: var(--alerta); }
+:focus-visible { outline: 3px solid var(--alerta); outline-offset: 2px; }

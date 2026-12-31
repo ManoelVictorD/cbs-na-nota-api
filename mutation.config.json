@@ -1,0 +1,7 @@
+{
+  "break": 100,
+  "mutantes": [
+    {"nome": "virada-adiada", "arquivo": "src/cbs_na_nota_api/core/validacao.py", "de": "date(2027, 1, 1)", "para": "date(2027, 2, 1)"},
+    {"nome": "mei-obrigado", "arquivo": "src/cbs_na_nota_api/core/validacao.py", "de": "\"nao-se-aplica\", \"MEI fora", "para": "\"obrigatorio\", \"MEI fora"}
+  ]
+}
