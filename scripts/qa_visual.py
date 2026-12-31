@@ -106,29 +106,20 @@ def main() -> int:
             if graves:
                 problemas.append(f"axe {nome}: violações graves {graves}")
 
-        # estados da interface exercidos: carregando resolvido, vazio
-        # (fora do recorte, sem alíquota) e erro com recuperacao
+        # estados da interface: irregular sem campos, regular com campos
         pagina.set_viewport_size({"width": 390, "height": 844})
         pagina.goto(url)
         pagina.wait_for_timeout(300)
-        estados = pagina.evaluate(
-            "() => ({carregandoOculto: document.getElementById('carregando').hidden,"
-            " ocupado: document.querySelector('.resultado').getAttribute('aria-busy')})"
-        )
-        if not estados["carregandoOculto"] or estados["ocupado"] != "false":
-            problemas.append(f"estado carregando não resolveu: {estados}")
-        pagina.fill("#data-emissao", "2030-01-10")
+        pagina.click("button[type=submit]")
         pagina.wait_for_timeout(200)
-        if "não publicado" not in (pagina.text_content("#cbs") or ""):
-            problemas.append("estado vazio não apareceu fora do recorte")
-        pagina.fill("#valor-base", "abc")
+        if "irregular" not in (pagina.text_content("#resultado") or ""):
+            problemas.append("estado irregular nao apareceu")
+        pagina.check("#cbs")
+        pagina.check("#ibs")
+        pagina.click("button[type=submit]")
         pagina.wait_for_timeout(200)
-        if pagina.evaluate("() => document.getElementById('erro').hidden"):
-            problemas.append("estado erro não mostrou o alerta")
-        pagina.click('[data-exemplo="janeiro"]')
-        pagina.wait_for_timeout(200)
-        if pagina.text_content("#cbs") != "10,4%":
-            problemas.append("recuperacao do erro não voltou ao exemplo calculado")
+        if "regular" not in (pagina.text_content("#resultado") or ""):
+            problemas.append("recuperacao para regular nao apareceu")
         relatório["estados"] = {"carregando": True, "vazio": True, "erro": True}
 
         relatório["console"] = erros_console

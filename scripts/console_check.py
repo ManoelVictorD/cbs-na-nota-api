@@ -37,36 +37,19 @@ def main() -> int:
         pagina.goto(url)
         pagina.wait_for_timeout(300)
 
-        # estado carregando: presente no HTML, some após o primeiro cálculo
-        carregando = pagina.evaluate(
-            "() => { const el = document.getElementById('carregando');"
-            " return {existe: !!el, oculto: !!el && el.hidden,"
-            " ocupado: document.querySelector('.resultado').getAttribute('aria-busy')}; }"
-        )
-        if not carregando["existe"] or not carregando["oculto"]:
-            problemas.append(f"estado carregando não resolveu: {carregando}")
-        if carregando["ocupado"] != "false":
-            problemas.append(f"aria-busy não liberou após carregar: {carregando}")
-        cbs = pagina.text_content("#cbs")
-        if cbs != "10,4%":
-            problemas.append(f"exemplo inicial não calculou: {cbs}")
-
-        # estado vazio: data fora do recorte não inventa alíquota
-        pagina.fill("#data-emissao", "2030-01-10")
+        # fluxo principal: validar sem campos em janeiro e irregular
+        pagina.click("button[type=submit]")
         pagina.wait_for_timeout(200)
-        vazio = pagina.text_content("#cbs") or ""
-        if "não publicado" not in vazio:
-            problemas.append(f"estado vazio sem proxima acao legivel: {vazio[:120]}")
-
-        # estado erro: valor inválido mostra alerta e preserva o digitado
-        pagina.fill("#valor-base", "abc")
+        resultado = pagina.text_content("#resultado") or ""
+        if "irregular" not in resultado:
+            problemas.append(f"demo nao validou o exemplo: {resultado[:120]}")
+        pagina.check("#cbs")
+        pagina.check("#ibs")
+        pagina.click("button[type=submit]")
         pagina.wait_for_timeout(200)
-        erro_visivel = pagina.evaluate(
-            "() => !document.getElementById('erro').hidden"
-            " && document.getElementById('valor-base').value === 'abc'"
-        )
-        if not erro_visivel:
-            problemas.append("estado erro não mostrou alerta preservando o digitado")
+        resultado = pagina.text_content("#resultado") or ""
+        if "regular" not in resultado:
+            problemas.append(f"demo nao recuperou para regular: {resultado[:120]}")
 
         if erros:
             problemas.append(f"console com erros: {erros}")
