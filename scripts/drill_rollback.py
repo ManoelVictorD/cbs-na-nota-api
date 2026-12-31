@@ -20,7 +20,7 @@ import urllib.request
 from datetime import UTC, datetime
 from pathlib import Path
 
-MARCADOR = "qual alíquota de CBS e IBS entra na nota"
+MARCADOR = "CBS e IBS estao na nota"
 RAIZ_REPO = Path(__file__).resolve().parent.parent
 
 

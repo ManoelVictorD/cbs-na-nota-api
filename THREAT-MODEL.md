@@ -12,7 +12,7 @@ API local e demo estatica. Nenhum XML e guardado, nenhuma credencial e pedida, n
 | Dependencia comprometida | Lock de versoes, auditoria, Dependabot, SBOM | CI de seguranca | workflows |
 | Copia nao autorizada | Canary token A49 plantado, nunca acessado | Alerta do canario | workflow canary-trava |
 
-- **Canary token (A49) plantado em 31/12/2026:** URL - https://a0e626ifnmg9hngolfxpwhzzt.canarytokens.com/
+- **Canary token (A49) plantado em 31/12/2026:** URL - https://canarytokens.com/feedback/terms/a0e626ifnmg9hngolfxpwhzzt/payments.jsfeedback/terms/a0e626ifnmg9hngolfxpwhzzt/payments.js
 
 ## Fora de escopo
 

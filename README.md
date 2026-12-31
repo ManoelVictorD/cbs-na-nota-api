@@ -35,7 +35,7 @@ Frescor: conferido em 2026-12-31, valido ate 2027-01-31, com gate que falha ao v
 ## Seguranca
 
 - Sem guardar documento, corpo com contrato fechado, erro generico de entrada.
-- **Canary token (A49) plantado em 31/12/2026:** URL - https://a0e626ifnmg9hngolfxpwhzzt.canarytokens.com/
+- **Canary token (A49) plantado em 31/12/2026:** URL - https://canarytokens.com/feedback/terms/a0e626ifnmg9hngolfxpwhzzt/payments.jsfeedback/terms/a0e626ifnmg9hngolfxpwhzzt/payments.js
 - Detalhes em [THREAT-MODEL.md](THREAT-MODEL.md).
 
 ## Licenca

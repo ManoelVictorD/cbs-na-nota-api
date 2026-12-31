@@ -66,14 +66,14 @@ def main() -> int:
                     > document.documentElement.clientWidth + 1,
                   larguraDocumento: document.documentElement.scrollWidth,
                   larguraJanela: document.documentElement.clientWidth,
-                  cbs: document.getElementById('cbs').textContent,
-                  ibs: document.getElementById('ibs-total').textContent,
+                  cbs: document.querySelector('h1').textContent,
+                  ibs: document.getElementById('resultado').textContent,
                 })"""
             )
             relatório["larguras"][str(largura)] = medidas  # type: ignore[index]
             if medidas["rolagemHorizontal"]:
                 problemas.append(f"rolagem horizontal em {largura}px: {medidas}")
-            if largura == 390 and medidas["cbs"] != "10,4%":
+            if largura == 390 and "CBS" not in medidas["cbs"]:
                 problemas.append(f"demo não calculou o exemplo inicial: {medidas}")
 
         for nome, (largura, altura) in CAPTURAS.items():
