@@ -41,3 +41,9 @@ Frescor: conferido em 2026-12-31, valido ate 2027-01-31, com gate que falha ao v
 ## Licenca
 
 MIT.
+
+## Testes e operacao
+
+Matriz de testes A65 em docs/MATRIZ-TESTES.md, catalogo de ameacas
+A57 a A64 em THREAT-MODEL.md, operacao em docs/RUNBOOK.md, alvo de
+disponibilidade em docs/SLO.md e volta de versao em docs/ROLLBACK.md.

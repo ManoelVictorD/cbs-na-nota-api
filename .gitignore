@@ -13,3 +13,9 @@ dist/
 build/
 *.egg-info/
 .env
+
+# caches de ferramenta nunca versionados (auditoria 31/12/2026)
+**/.mypy_cache/
+**/.ruff_cache/
+**/.pytest_cache/
+**/__pycache__/

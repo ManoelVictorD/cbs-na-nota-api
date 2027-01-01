@@ -13,3 +13,13 @@ button { font: inherit; font-weight: 800; background: var(--carimbo); color: #ff
 .veredito { border: 3px dashed var(--carimbo); padding: 1rem; transform: rotate(-.6deg); }
 .veredito.irregular { border-color: var(--alerta); color: var(--alerta); }
 :focus-visible { outline: 3px solid var(--alerta); outline-offset: 2px; }
+
+@media (forced-colors: active) {
+  body { background: Canvas; color: CanvasText; }
+  .ficha { background: Canvas; color: CanvasText; border-color: CanvasText; box-shadow: none; }
+  .kicker, .veredito, .veredito.irregular { color: CanvasText; border-color: CanvasText; }
+  select, input { background: Field; color: FieldText; border-color: ButtonText; forced-color-adjust: none; }
+  button { background: ButtonFace; color: ButtonText; border-color: ButtonText; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  a { color: LinkText; }
+}
