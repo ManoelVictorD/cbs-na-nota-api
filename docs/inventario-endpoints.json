@@ -1,0 +1,29 @@
+{
+  "endpoints": [
+    {
+      "metodo": "GET",
+      "rota": "/health",
+      "handler": "health"
+    },
+    {
+      "metodo": "GET",
+      "rota": "/v1/fontes",
+      "handler": "fontes"
+    },
+    {
+      "metodo": "GET",
+      "rota": "/v1/metodologia",
+      "handler": "metodologia"
+    },
+    {
+      "metodo": "GET",
+      "rota": "/v1/validar",
+      "handler": "validar_get"
+    },
+    {
+      "metodo": "POST",
+      "rota": "/v1/validar",
+      "handler": "validar"
+    }
+  ]
+}
