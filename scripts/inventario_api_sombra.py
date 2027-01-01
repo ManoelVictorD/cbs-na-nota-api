@@ -33,9 +33,7 @@ def endpoints_do_codigo() -> list[dict]:
                 continue
             rota = dec.args[0]
             if isinstance(rota, ast.Constant) and isinstance(rota.value, str):
-                achados.append(
-                    {"metodo": metodo.upper(), "rota": rota.value, "handler": no.name}
-                )
+                achados.append({"metodo": metodo.upper(), "rota": rota.value, "handler": no.name})
     return sorted(achados, key=lambda e: (e["rota"], e["metodo"]))
 
 
@@ -54,10 +52,7 @@ def main() -> int:
     orfaos = sorted(set(map(chave, registrados)) - set(map(chave, atuais)))
     assert not sombra, f"API sombra, endpoint fora do inventário: {sombra}"
     assert not orfaos, f"inventário sem código correspondente: {orfaos}"
-    print(
-        f"inventário de endpoints OK: {len(atuais)} endpoints reconciliados, "
-        "nenhuma API sombra"
-    )
+    print(f"inventário de endpoints OK: {len(atuais)} endpoints reconciliados, nenhuma API sombra")
     return 0
 
 
